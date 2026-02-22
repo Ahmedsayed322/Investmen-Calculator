@@ -1,0 +1,55 @@
+<app-user-input />
+@if (getResult()) {
+<table>
+  <thead>
+    <tr>
+      <th>Year</th>
+      <th>Investment Value</th>
+      <th>Interest (Year)</th>
+      <th>Total Interest</th>
+      <th>Investment Capital</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (rec of getResult(); track rec.year) {
+    <tr>
+      <td>{{ rec.year }}</td>
+      <td>{{ rec.valueEndOfYear |currency }}</td>
+      <td>{{ rec.interest|currency }}</td>
+      <td>{{ rec.totalInterest |currency }}</td>
+      <td>{{ rec.totalAmountInvested|currency }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+}@else {
+<p style="text-align: center;">please enter values and press "Calculate"</p>
+}
+<!-- <app-user-input (onSubmitData)="getResult()" />
+@if (showData && arrOfResults.length > 0) {
+<table *ngIf="showData &&arrOfResults.length>0;else doElse">
+  <thead>
+    <tr>
+      <th>Year</th>
+      <th>Investment Value</th>
+      <th>Interest (Year)</th>
+      <th>Total Interest</th>
+      <th>Investment Capital</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let rec of arrOfResults">
+      <td>{{ rec.year }}</td>
+      <td>{{ rec.valueEndOfYear |currency }}</td>
+      <td>{{ rec.interest|currency }}</td>
+      <td>{{ rec.totalInterest |currency }}</td>
+      <td>{{ rec.totalAmountInvested|currency }}</td>
+    </tr>
+  </tbody>
+</table>
+}
+<ng-template #doElse
+  ><p style="text-align: center;">
+    please enter values and press "Calculate"
+  </p></ng-template
+> -->
